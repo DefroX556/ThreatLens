@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ThreatLens — CVE Intelligence + Domain Scanner + AI-Powered Analysis. Real-time threat intelligence dashboard for security researchers.">
+  <meta name="theme-color" content="#0a0e17">
+  <title>ThreatLens — CVE Intelligence + Domain Scanner + AI</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/variables.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/scanner.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ══ Header ══ -->
+    <header class="tl-header">
+      <div class="tl-header__inner">
+        <div class="tl-header__brand">
+          <div class="tl-header__logo">TL</div>
+          <div>
+            <div class="tl-header__title">ThreatLens</div>
+            <div class="tl-header__subtitle">Threat Intelligence</div>
+          </div>
+        </div>
+
+        <div class="tl-search">
+          <svg class="tl-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" id="searchInput" class="tl-search__input" placeholder="Search CVEs… (e.g. log4j, apache, RCE)" autocomplete="off" spellcheck="false">
+          <button id="searchClear" class="tl-search__clear" title="Clear search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <div class="tl-header__controls">
+          <button id="refreshBtn" class="tl-btn-icon" title="Refresh data">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+            </svg>
+          </button>
+          <a href="/api/health" target="_blank" class="tl-btn-icon" title="API Health">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ══ Main Content ══ -->
+    <main class="tl-main">
+
+      <!-- ── Tab Navigation ── -->
+      <nav class="tl-tabs" role="tablist">
+        <button class="tl-tab active" data-tab="dashboard" role="tab">📊 CVE Dashboard</button>
+        <button class="tl-tab" data-tab="scanner" role="tab">🔍 Domain Scanner <span class="tl-tab__badge">NEW</span></button>
+      </nav>
+
+      <!-- ══════════════════════════════════════════════════ -->
+      <!-- TAB 1: CVE Dashboard (existing) -->
+      <!-- ══════════════════════════════════════════════════ -->
+      <div id="tab-dashboard" class="tl-tab-content active">
+
+        <!-- Stats Row -->
+        <section class="tl-stats-row" id="statsRow" aria-label="Vulnerability Statistics">
+          <div class="tl-skeleton tl-skeleton--stat"></div>
+          <div class="tl-skeleton tl-skeleton--stat"></div>
+          <div class="tl-skeleton tl-skeleton--stat"></div>
+          <div class="tl-skeleton tl-skeleton--stat"></div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="tl-charts-section" aria-label="Analytics Charts" style="margin-top:var(--space-xl)">
+          <div class="tl-chart-card animate-in">
+            <div class="tl-chart-card__title">📊 Severity Distribution</div>
+            <div class="tl-chart-card__canvas"><canvas id="chartSeverity"></canvas></div>
+          </div>
+          <div class="tl-chart-card animate-in">
+            <div class="tl-chart-card__title">📈 CVE Timeline</div>
+            <div class="tl-chart-card__canvas"><canvas id="chartTimeline"></canvas></div>
+          </div>
+          <div class="tl-chart-card animate-in">
+            <div class="tl-chart-card__title">🏢 Top Affected Vendors</div>
+            <div class="tl-chart-card__canvas"><canvas id="chartVendors"></canvas></div>
+          </div>
+          <div class="tl-chart-card animate-in">
+            <div class="tl-chart-card__title">🎯 Attack Vector Distribution</div>
+            <div class="tl-chart-card__canvas"><canvas id="chartRadar"></canvas></div>
+          </div>
+        </section>
+
+        <!-- Feed Section -->
+        <section class="tl-feed-section" aria-label="CVE Feed" style="margin-top:var(--space-xl)">
+          <div class="tl-feed-header">
+            <h2>🔍 Latest Vulnerabilities <span id="resultCount" class="text-sm text-muted mono"></span></h2>
+            <div class="tl-filter-bar">
+              <button class="tl-filter-btn" data-severity="CRITICAL">Critical</button>
+              <button class="tl-filter-btn" data-severity="HIGH">High</button>
+              <button class="tl-filter-btn" data-severity="MEDIUM">Medium</button>
+              <button class="tl-filter-btn" data-severity="LOW">Low</button>
+              <button class="tl-filter-btn" id="filterKEV">🔥 Has Exploit</button>
+            </div>
+          </div>
+
+          <div class="tl-feed-grid" id="feedGrid">
+            <div class="tl-skeleton tl-skeleton--card"></div>
+            <div class="tl-skeleton tl-skeleton--card"></div>
+            <div class="tl-skeleton tl-skeleton--card"></div>
+            <div class="tl-skeleton tl-skeleton--card"></div>
+            <div class="tl-skeleton tl-skeleton--card"></div>
+            <div class="tl-skeleton tl-skeleton--card"></div>
+          </div>
+
+          <div class="tl-load-more">
+            <button class="tl-load-more__btn" id="loadMoreBtn" style="display:none">Load More CVEs ↓</button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ══════════════════════════════════════════════════ -->
+      <!-- TAB 2: Domain Scanner (NEW) -->
+      <!-- ══════════════════════════════════════════════════ -->
+      <div id="tab-scanner" class="tl-tab-content">
+
+        <!-- Scanner Input -->
+        <div class="tl-scanner-input">
+          <div class="tl-scanner-input__wrapper">
+            <svg class="tl-scanner-input__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <input type="text" id="domainInput" class="tl-scanner-input__field" placeholder="Enter domain (e.g. example.com or *.example.com)" autocomplete="off" spellcheck="false">
+          </div>
+          <button id="scanBtn" class="tl-scan-btn">
+            <span class="spinner-sm"></span>
+            <span class="btn-text">⚡ Start Scan</span>
+          </button>
+        </div>
+
+        <!-- Scan Progress -->
+        <div class="tl-scan-progress" id="scanProgress">
+          <div class="tl-scan-progress__bar">
+            <div class="tl-scan-progress__fill"></div>
+          </div>
+          <div class="tl-scan-progress__steps" id="scanSteps"></div>
+        </div>
+
+        <!-- Scan Results Grid -->
+        <div class="tl-scan-results" id="scanResultsGrid"></div>
+
+        <!-- Matched CVEs Live Dashboard -->
+        <div id="matchedCVEsSection"></div>
+
+        <!-- AI Analysis Panel -->
+        <div class="tl-ai-panel" id="aiPanel">
+          <div class="tl-ai-panel__header">
+            <span class="tl-ai-panel__title">🤖 AI Security Analysis — GLM 5.1</span>
+            <span class="tl-ai-panel__status" id="aiStatus">
+              <span class="tl-ai-panel__status-dot"></span> Checking...
+            </span>
+          </div>
+          <div class="tl-ai-panel__body" id="aiBody">
+            <p style="color:var(--text-muted);text-align:center;padding:var(--space-xl)">
+              Run a domain scan first, then click "Analyze with AI" to get an intelligent security assessment powered by GLM 5.1.
+            </p>
+          </div>
+          <div class="tl-ai-panel__actions">
+            <button class="tl-ai-btn" id="aiAnalyzeBtn" disabled>
+              🤖 Analyze with AI
+            </button>
+            <span class="text-xs text-muted mono">Powered by Ollama · GLM 5.1</span>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- ══ Footer ══ -->
+    <footer class="tl-footer">
+      ThreatLens v2.0 — Data: NVD/NIST &amp; CISA KEV · Scanner: subfinder + nmap · AI: GLM 5.1 via Ollama
+    </footer>
+
+    <!-- ══ CVE Detail Modal ══ -->
+    <div class="tl-modal-overlay" id="cveModal">
+      <div class="tl-modal">
+        <div class="tl-modal__header">
+          <h3 class="tl-modal__title">CVE-XXXX-XXXX</h3>
+          <button class="tl-modal__close" title="Close">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="tl-modal__body"></div>
+      </div>
+    </div>
+
+    <!-- ══ Toast Container ══ -->
+    <div class="tl-toast-container" id="toastContainer"></div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="{{ url_for('static', filename='js/utils.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/cveFeed.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/detail.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/search.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/scanner.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/aiPanel.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

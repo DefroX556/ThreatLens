@@ -1,0 +1,346 @@
+/* ══════════════════════════════════════════════════════════
+   ThreatLens — Scanner & AI Panel Styles
+   ══════════════════════════════════════════════════════════ */
+
+/* ── Tab Navigation ── */
+.tl-tabs { display:flex; gap:0; border-bottom:1px solid var(--glass-border); margin-bottom:var(--space-xl); }
+.tl-tab {
+  padding:0.75rem 1.5rem;
+  background:none; border:none; border-bottom:2px solid transparent;
+  color:var(--text-muted); font-family:var(--font-mono); font-size:var(--font-size-sm);
+  font-weight:600; cursor:pointer; transition:all var(--transition-base);
+  display:flex; align-items:center; gap:var(--space-sm);
+  letter-spacing:0.03em;
+}
+.tl-tab:hover { color:var(--text-primary); background:rgba(0,240,255,0.03); }
+.tl-tab.active { color:var(--accent-cyan); border-bottom-color:var(--accent-cyan); }
+.tl-tab__badge {
+  padding:0.1rem 0.4rem; border-radius:var(--radius-full);
+  font-size:0.6rem; background:var(--accent-purple); color:#fff;
+}
+
+/* ── Tab Content ── */
+.tl-tab-content { display:none; }
+.tl-tab-content.active { display:block; }
+
+/* ── Scanner Input ── */
+.tl-scanner-input {
+  display:flex; gap:var(--space-md); align-items:stretch;
+  margin-bottom:var(--space-xl);
+}
+.tl-scanner-input__field {
+  flex:1; padding:0.875rem 1.25rem; padding-left:2.75rem;
+  background:var(--bg-secondary); border:1px solid var(--glass-border);
+  border-radius:var(--radius-md); color:var(--text-primary);
+  font-family:var(--font-mono); font-size:var(--font-size-base);
+  outline:none; transition:all var(--transition-base);
+  position:relative;
+}
+.tl-scanner-input__field:focus { border-color:var(--accent-cyan); box-shadow:var(--shadow-glow-cyan); }
+.tl-scanner-input__field::placeholder { color:var(--text-muted); }
+.tl-scanner-input__wrapper { position:relative; flex:1; }
+.tl-scanner-input__icon {
+  position:absolute; left:0.875rem; top:50%; transform:translateY(-50%);
+  color:var(--text-muted); pointer-events:none;
+}
+
+.tl-scan-btn {
+  padding:0.875rem 2rem;
+  background:linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+  border:none; border-radius:var(--radius-md);
+  color:var(--bg-void); font-family:var(--font-mono);
+  font-size:var(--font-size-sm); font-weight:700;
+  cursor:pointer; transition:all var(--transition-base);
+  display:flex; align-items:center; gap:var(--space-sm);
+  white-space:nowrap; letter-spacing:0.03em;
+}
+.tl-scan-btn:hover { transform:translateY(-2px); box-shadow:var(--shadow-glow-cyan); }
+.tl-scan-btn:disabled { opacity:0.5; cursor:not-allowed; transform:none; }
+.tl-scan-btn .spinner-sm { width:16px; height:16px; border:2px solid rgba(0,0,0,0.2); border-top-color:var(--bg-void); border-radius:50%; animation:spin 0.6s linear infinite; display:none; }
+.tl-scan-btn.loading .spinner-sm { display:inline-block; }
+.tl-scan-btn.loading .btn-text { display:none; }
+
+/* ── Scan Progress ── */
+.tl-scan-progress {
+  background:var(--glass-bg); border:1px solid var(--glass-border);
+  border-radius:var(--radius-md); padding:var(--space-lg);
+  margin-bottom:var(--space-xl); display:none;
+}
+.tl-scan-progress.active { display:block; }
+.tl-scan-progress__bar {
+  height:4px; background:var(--bg-tertiary); border-radius:var(--radius-full);
+  overflow:hidden; margin-bottom:var(--space-md);
+}
+.tl-scan-progress__fill {
+  height:100%; background:linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+  border-radius:var(--radius-full); transition:width 0.5s ease;
+  width:0%;
+}
+.tl-scan-progress__steps { display:flex; flex-wrap:wrap; gap:var(--space-sm); }
+.tl-scan-step {
+  padding:0.25rem 0.6rem; border-radius:var(--radius-full);
+  font-size:var(--font-size-xs); font-family:var(--font-mono);
+  background:var(--bg-tertiary); color:var(--text-muted);
+  display:flex; align-items:center; gap:4px;
+}
+.tl-scan-step.running { color:var(--accent-cyan); background:rgba(0,240,255,0.1); border:1px solid rgba(0,240,255,0.2); }
+.tl-scan-step.done { color:var(--severity-low); background:rgba(0,204,102,0.1); }
+.tl-scan-step.error { color:var(--severity-critical); background:rgba(255,62,62,0.1); }
+
+/* ── Scan Results Grid ── */
+.tl-scan-results { display:grid; grid-template-columns:1fr 1fr; gap:var(--space-lg); margin-bottom:var(--space-xl); }
+
+/* ── Scan Result Card ── */
+.tl-result-card {
+  background:var(--glass-bg); backdrop-filter:blur(var(--glass-blur));
+  border:1px solid var(--glass-border); border-radius:var(--radius-lg);
+  padding:var(--space-lg); transition:border-color var(--transition-base);
+}
+.tl-result-card:hover { border-color:var(--glass-border-hover); }
+.tl-result-card--full { grid-column:1/-1; }
+.tl-result-card__header {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:var(--space-md); padding-bottom:var(--space-sm);
+  border-bottom:1px solid var(--glass-border);
+}
+.tl-result-card__title {
+  font-size:var(--font-size-sm); font-family:var(--font-mono);
+  font-weight:700; color:var(--text-primary);
+  display:flex; align-items:center; gap:var(--space-sm);
+  text-transform:uppercase; letter-spacing:0.08em;
+}
+.tl-result-card__count {
+  font-size:var(--font-size-xs); font-family:var(--font-mono);
+  color:var(--accent-cyan); font-weight:600;
+}
+
+/* ── Subdomain List ── */
+.tl-sub-list { max-height:300px; overflow-y:auto; display:flex; flex-direction:column; gap:2px; }
+.tl-sub-item {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0.35rem 0.5rem; border-radius:var(--radius-sm);
+  font-size:var(--font-size-xs); font-family:var(--font-mono);
+  transition:background var(--transition-fast);
+}
+.tl-sub-item:hover { background:var(--bg-tertiary); }
+.tl-sub-item__name { color:var(--accent-cyan); word-break:break-all; }
+.tl-sub-item__ip { color:var(--text-muted); flex-shrink:0; margin-left:var(--space-sm); }
+.tl-sub-item__status { width:8px; height:8px; border-radius:50%; flex-shrink:0; margin-right:var(--space-sm); }
+.tl-sub-item__status.alive { background:var(--severity-low); }
+.tl-sub-item__status.dead { background:var(--severity-critical); opacity:0.4; }
+
+/* ── Port Table ── */
+.tl-port-table { width:100%; border-collapse:collapse; font-size:var(--font-size-xs); font-family:var(--font-mono); }
+.tl-port-table th { text-align:left; padding:0.4rem 0.6rem; color:var(--text-muted); border-bottom:1px solid var(--glass-border); text-transform:uppercase; letter-spacing:0.08em; }
+.tl-port-table td { padding:0.4rem 0.6rem; color:var(--text-primary); border-bottom:1px solid rgba(255,255,255,0.03); }
+.tl-port-table tr:hover td { background:var(--bg-tertiary); }
+.tl-port-badge {
+  padding:0.1rem 0.4rem; border-radius:var(--radius-sm);
+  font-size:0.6rem; font-weight:700;
+}
+.tl-port-badge--danger { background:rgba(255,62,62,0.15); color:var(--severity-critical); }
+.tl-port-badge--warning { background:rgba(255,140,0,0.15); color:var(--severity-high); }
+.tl-port-badge--ok { background:rgba(0,204,102,0.1); color:var(--severity-low); }
+
+/* ── DNS Record Table ── */
+.tl-dns-table { width:100%; border-collapse:collapse; font-size:var(--font-size-xs); font-family:var(--font-mono); }
+.tl-dns-table th { text-align:left; padding:0.4rem 0.6rem; color:var(--text-muted); border-bottom:1px solid var(--glass-border); }
+.tl-dns-table td { padding:0.4rem 0.6rem; color:var(--text-secondary); border-bottom:1px solid rgba(255,255,255,0.03); word-break:break-all; }
+.tl-dns-type { color:var(--accent-purple); font-weight:700; }
+
+/* ── Header Score ── */
+.tl-header-score {
+  display:flex; align-items:center; gap:var(--space-lg);
+  margin-bottom:var(--space-md);
+}
+.tl-header-score__grade {
+  width:56px; height:56px; border-radius:var(--radius-md);
+  display:flex; align-items:center; justify-content:center;
+  font-size:var(--font-size-2xl); font-weight:800; font-family:var(--font-mono);
+}
+.tl-header-score__grade.A { background:rgba(0,204,102,0.15); color:var(--severity-low); border:2px solid var(--severity-low); }
+.tl-header-score__grade.B { background:rgba(255,215,0,0.15); color:var(--severity-medium); border:2px solid var(--severity-medium); }
+.tl-header-score__grade.C { background:rgba(255,140,0,0.15); color:var(--severity-high); border:2px solid var(--severity-high); }
+.tl-header-score__grade.D, .tl-header-score__grade.F { background:rgba(255,62,62,0.15); color:var(--severity-critical); border:2px solid var(--severity-critical); }
+.tl-header-score__pct { font-size:var(--font-size-xs); color:var(--text-muted); font-family:var(--font-mono); }
+.tl-header-item { display:flex; align-items:center; gap:var(--space-sm); padding:0.3rem 0; font-size:var(--font-size-xs); font-family:var(--font-mono); }
+.tl-header-item--present .tl-header-item__name { color:var(--severity-low); }
+.tl-header-item--missing .tl-header-item__name { color:var(--severity-critical); }
+.tl-header-item__value { color:var(--text-muted); word-break:break-all; max-width:300px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+/* ── SSL Card ── */
+.tl-ssl-info { display:flex; flex-direction:column; gap:var(--space-sm); }
+.tl-ssl-row { display:flex; gap:var(--space-sm); font-size:var(--font-size-xs); font-family:var(--font-mono); }
+.tl-ssl-row__label { color:var(--text-muted); width:100px; flex-shrink:0; }
+.tl-ssl-row__value { color:var(--text-primary); word-break:break-all; }
+
+/* ── Tech Tags ── */
+.tl-tech-tags { display:flex; flex-wrap:wrap; gap:var(--space-sm); }
+.tl-tech-tag {
+  padding:0.3rem 0.7rem; border-radius:var(--radius-full);
+  font-size:var(--font-size-xs); font-family:var(--font-mono);
+  background:var(--bg-tertiary); color:var(--text-primary);
+  border:1px solid var(--glass-border);
+  display:flex; align-items:center; gap:4px;
+}
+.tl-tech-tag__cat { font-size:0.55rem; color:var(--text-muted); text-transform:uppercase; }
+
+/* ── AI Analysis Panel ── */
+.tl-ai-panel {
+  background:var(--glass-bg); backdrop-filter:blur(var(--glass-blur));
+  border:1px solid var(--glass-border); border-radius:var(--radius-lg);
+  overflow:hidden;
+}
+.tl-ai-panel__header {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:var(--space-md) var(--space-lg);
+  background:linear-gradient(135deg, rgba(124,58,237,0.1), rgba(0,240,255,0.05));
+  border-bottom:1px solid var(--glass-border);
+}
+.tl-ai-panel__title {
+  font-family:var(--font-mono); font-size:var(--font-size-sm); font-weight:700;
+  color:var(--accent-purple); display:flex; align-items:center; gap:var(--space-sm);
+}
+.tl-ai-panel__status { font-size:var(--font-size-xs); font-family:var(--font-mono); display:flex; align-items:center; gap:4px; }
+.tl-ai-panel__status.online { color:var(--severity-low); }
+.tl-ai-panel__status.offline { color:var(--severity-critical); }
+.tl-ai-panel__status-dot { width:6px; height:6px; border-radius:50%; background:currentColor; }
+
+.tl-ai-panel__body {
+  padding:var(--space-lg); min-height:200px; max-height:600px; overflow-y:auto;
+  font-size:var(--font-size-sm); line-height:1.7; color:var(--text-secondary);
+}
+.tl-ai-panel__body h1,.tl-ai-panel__body h2,.tl-ai-panel__body h3 { color:var(--accent-cyan); margin:var(--space-md) 0 var(--space-sm); font-size:var(--font-size-base); }
+.tl-ai-panel__body strong { color:var(--text-primary); }
+.tl-ai-panel__body code { background:var(--bg-tertiary); padding:0.1rem 0.3rem; border-radius:3px; font-size:var(--font-size-xs); }
+.tl-ai-panel__body ul,.tl-ai-panel__body ol { padding-left:var(--space-lg); }
+.tl-ai-panel__body li { margin-bottom:var(--space-xs); }
+
+.tl-ai-panel__actions {
+  padding:var(--space-md) var(--space-lg);
+  border-top:1px solid var(--glass-border);
+  display:flex; gap:var(--space-sm); align-items:center;
+}
+.tl-ai-btn {
+  padding:0.5rem 1.25rem;
+  background:linear-gradient(135deg, var(--accent-purple), var(--accent-cyan-dim));
+  border:none; border-radius:var(--radius-full);
+  color:#fff; font-family:var(--font-mono); font-size:var(--font-size-xs);
+  font-weight:700; cursor:pointer; transition:all var(--transition-base);
+  display:flex; align-items:center; gap:var(--space-sm);
+}
+.tl-ai-btn:hover { transform:translateY(-1px); box-shadow:var(--shadow-glow-purple); }
+.tl-ai-btn:disabled { opacity:0.5; cursor:not-allowed; transform:none; }
+
+/* Streaming cursor */
+.tl-ai-cursor { display:inline-block; width:8px; height:16px; background:var(--accent-cyan); animation:blink 0.8s step-end infinite; vertical-align:middle; margin-left:2px; }
+@keyframes blink { 50% { opacity:0; } }
+
+/* ── Matched CVEs Summary ── */
+.tl-cve-match-summary {
+  background:var(--glass-bg); backdrop-filter:blur(var(--glass-blur));
+  border:1px solid var(--glass-border); border-radius:var(--radius-lg);
+  padding:var(--space-lg); margin-bottom:var(--space-lg);
+}
+.tl-cve-match-summary__header {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:var(--space-md); padding-bottom:var(--space-sm);
+  border-bottom:1px solid var(--glass-border);
+}
+.tl-cve-match-summary__header h3 {
+  font-family:var(--font-mono); font-size:var(--font-size-base);
+  color:var(--accent-cyan); font-weight:700; margin:0;
+}
+.tl-cve-match-stats {
+  display:flex; gap:var(--space-lg); flex-wrap:wrap;
+}
+.tl-match-stat { text-align:center; }
+.tl-match-stat__value {
+  display:block; font-size:var(--font-size-2xl); font-weight:800;
+  font-family:var(--font-mono); line-height:1.2;
+}
+.tl-match-stat__label {
+  font-size:var(--font-size-xs); color:var(--text-muted);
+  font-family:var(--font-mono); text-transform:uppercase; letter-spacing:0.05em;
+}
+
+/* ── Matched CVE Cards Grid ── */
+.tl-matched-cves-grid {
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(360px, 1fr));
+  gap:var(--space-md); margin-bottom:var(--space-xl);
+}
+.tl-matched-cve {
+  background:var(--glass-bg); border:1px solid var(--glass-border);
+  border-radius:var(--radius-md); padding:var(--space-md);
+  cursor:pointer; transition:all var(--transition-base);
+}
+.tl-matched-cve:hover { border-color:var(--accent-cyan); transform:translateY(-2px); box-shadow:var(--shadow-glow-cyan); }
+.tl-matched-cve__header {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:var(--space-sm);
+}
+.tl-matched-cve__id {
+  font-family:var(--font-mono); font-size:var(--font-size-sm);
+  font-weight:700; color:var(--accent-cyan);
+}
+.tl-matched-cve__badges { display:flex; align-items:center; gap:var(--space-xs); }
+.tl-matched-cve__score {
+  font-family:var(--font-mono); font-size:var(--font-size-xs);
+  font-weight:700; color:var(--text-muted);
+}
+.tl-matched-cve__desc {
+  font-size:var(--font-size-xs); color:var(--text-secondary);
+  line-height:1.5; margin:0 0 var(--space-sm);
+}
+.tl-matched-cve__footer {
+  display:flex; gap:var(--space-md); font-size:var(--font-size-xs);
+  color:var(--text-muted); font-family:var(--font-mono);
+}
+
+/* Exploited badge */
+.tl-cve-exploited {
+  padding:0.1rem 0.4rem; border-radius:var(--radius-sm);
+  font-size:0.6rem; font-weight:700;
+  background:rgba(255,62,62,0.2); color:var(--severity-critical);
+  border:1px solid rgba(255,62,62,0.3);
+  animation:pulse-glow 2s ease-in-out infinite;
+}
+@keyframes pulse-glow {
+  0%,100% { box-shadow:0 0 0 0 rgba(255,62,62,0); }
+  50% { box-shadow:0 0 8px 2px rgba(255,62,62,0.3); }
+}
+
+/* ── Per-Technology CVE Groups ── */
+.tl-tech-cve-groups {
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(340px, 1fr));
+  gap:var(--space-md); margin-bottom:var(--space-xl);
+}
+.tl-group-cves { display:flex; flex-direction:column; gap:4px; }
+.tl-group-cve {
+  display:flex; align-items:center; gap:var(--space-sm);
+  padding:0.3rem 0.5rem; border-radius:var(--radius-sm);
+  cursor:pointer; transition:background var(--transition-fast);
+  font-family:var(--font-mono); font-size:var(--font-size-xs);
+}
+.tl-group-cve:hover { background:var(--bg-tertiary); }
+.tl-group-cve__id { color:var(--accent-cyan); font-weight:600; }
+.tl-group-cve__score { color:var(--text-muted); }
+
+/* ── Empty state ── */
+.tl-cve-match-empty {
+  text-align:center; padding:var(--space-2xl);
+  color:var(--text-muted); font-family:var(--font-mono);
+  background:var(--glass-bg); border:1px solid var(--glass-border);
+  border-radius:var(--radius-lg);
+}
+.tl-cve-match-empty p { margin:var(--space-sm) 0 0; font-size:var(--font-size-sm); }
+
+/* ── Responsive ── */
+@media(max-width:900px) {
+  .tl-scan-results { grid-template-columns:1fr; }
+  .tl-scanner-input { flex-direction:column; }
+  .tl-matched-cves-grid { grid-template-columns:1fr; }
+  .tl-tech-cve-groups { grid-template-columns:1fr; }
+  .tl-cve-match-stats { gap:var(--space-md); }
+}
+

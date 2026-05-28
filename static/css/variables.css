@@ -1,0 +1,90 @@
+/* ══════════════════════════════════════════════════════════
+   ThreatLens — Design Tokens
+   ══════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Background Scale ── */
+  --bg-void:       #050810;
+  --bg-primary:    #0a0e17;
+  --bg-secondary:  #111827;
+  --bg-tertiary:   #1f2937;
+  --bg-elevated:   #283548;
+
+  /* ── Accent Colors ── */
+  --accent-cyan:      #00f0ff;
+  --accent-cyan-dim:  #00a8b3;
+  --accent-purple:    #7c3aed;
+  --accent-purple-dim:#5b21b6;
+  --accent-blue:      #3b82f6;
+
+  /* ── Severity Colors ── */
+  --severity-critical: #ff3e3e;
+  --severity-high:     #ff8c00;
+  --severity-medium:   #ffd700;
+  --severity-low:      #00cc66;
+  --severity-info:     #3b82f6;
+  --severity-unscored: #6b7280;
+
+  /* ── Text Colors ── */
+  --text-primary:    #f1f5f9;
+  --text-secondary:  #94a3b8;
+  --text-muted:      #64748b;
+  --text-inverse:    #0a0e17;
+
+  /* ── Glassmorphism ── */
+  --glass-bg:        rgba(17, 24, 39, 0.65);
+  --glass-bg-hover:  rgba(17, 24, 39, 0.85);
+  --glass-border:    rgba(0, 240, 255, 0.08);
+  --glass-border-hover: rgba(0, 240, 255, 0.2);
+  --glass-blur:      16px;
+
+  /* ── Shadows ── */
+  --shadow-sm:     0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md:     0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg:     0 8px 32px rgba(0, 0, 0, 0.6);
+  --shadow-glow-cyan:    0 0 20px rgba(0, 240, 255, 0.15);
+  --shadow-glow-purple:  0 0 20px rgba(124, 58, 237, 0.15);
+  --shadow-glow-critical:0 0 20px rgba(255, 62, 62, 0.2);
+
+  /* ── Spacing ── */
+  --space-xs:   0.25rem;
+  --space-sm:   0.5rem;
+  --space-md:   1rem;
+  --space-lg:   1.5rem;
+  --space-xl:   2rem;
+  --space-2xl:  3rem;
+  --space-3xl:  4rem;
+
+  /* ── Border Radius ── */
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  16px;
+  --radius-xl:  24px;
+  --radius-full:9999px;
+
+  /* ── Typography ── */
+  --font-sans:  'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:  'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+  --font-size-xs:   0.75rem;
+  --font-size-sm:   0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg:   1.125rem;
+  --font-size-xl:   1.25rem;
+  --font-size-2xl:  1.5rem;
+  --font-size-3xl:  2rem;
+  --font-size-4xl:  2.5rem;
+
+  /* ── Transitions ── */
+  --transition-fast:   150ms ease;
+  --transition-base:   250ms ease;
+  --transition-slow:   400ms ease;
+  --transition-spring: 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── Z-Index Scale ── */
+  --z-base:     1;
+  --z-dropdown: 10;
+  --z-sticky:   20;
+  --z-overlay:  30;
+  --z-modal:    40;
+  --z-toast:    50;
+}
