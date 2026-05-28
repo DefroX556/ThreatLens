@@ -1,199 +1,158 @@
-<div align="center">
+# ThreatLens 🔍
 
-# 🔍 ThreatLens
+**Real-time CVE Intelligence + Domain Reconnaissance + AI-Powered Security Analysis**
 
-### Cybersecurity Reconnaissance & Threat Intelligence Platform
-
-[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
-[![Flask](https://img.shields.io/badge/Flask-2.x-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com)
-[![Ollama](https://img.shields.io/badge/AI-GLM_5.1-FF6F00?style=for-the-badge&logo=ai&logoColor=white)](https://ollama.com)
-[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
-
-**Domain Reconnaissance → Technology Fingerprinting → CVE Matching → AI Security Analysis**
-
-</div>
+A production-grade cybersecurity threat intelligence platform built with Python/Flask that combines NVD vulnerability monitoring, domain reconnaissance scanning, and AI-driven security analysis.
 
 ---
 
-## ⚡ What is ThreatLens?
-
-ThreatLens is a **production-grade cybersecurity intelligence platform** that automates the full attack surface assessment pipeline — from domain reconnaissance to AI-powered vulnerability analysis.
-
-It combines multiple security tools into a single, beautiful dashboard that any security researcher or bug bounty hunter can use to quickly assess a target's security posture.
-
-### Pipeline
-
-```
-Domain Input → Subdomain Enum → Port Scanning → DNS/Headers/SSL Analysis
-                                                         ↓
-                                              WhatWeb Tech Fingerprinting
-                                                         ↓
-                                              NVD CVE Matching (per tech)
-                                                         ↓
-                                              CISA KEV Cross-Reference
-                                                         ↓
-                                              GLM 5.1 AI Security Analysis
-```
-
----
-
-## 🎯 Features
+## 🚀 Features
 
 ### 📊 CVE Intelligence Dashboard
-- Real-time CVE feed from **NVD/NIST API**
-- CISA **Known Exploited Vulnerabilities** (KEV) cross-referencing
-- Interactive severity charts (donut, timeline, vendors, attack vectors)
-- CVE detail modal with full CVSS breakdown
-- Keyword search & severity filtering
+- Real-time NVD/NIST vulnerability feed (last 14 days)
+- CISA KEV (Known Exploited Vulnerabilities) cross-referencing
+- Severity distribution, timeline, vendor, and attack vector charts
+- Keyword search with debounced filtering
+- CVE detail modal with CVSS vector breakdown
 
 ### 🔍 Domain Scanner
-- **Subdomain Enumeration** — `subfinder` + `crt.sh` with alive check
-- **Port Scanning** — `nmap` top 50 ports with service detection
-- **DNS Records** — A, AAAA, MX, NS, TXT, CNAME, SOA via `dnspython`
-- **Security Headers** — 9-header check with A-F grading system
-- **SSL/TLS Analysis** — Certificate validation, cipher, expiry, SANs
-- **Technology Detection** — `WhatWeb` deep fingerprinting with version extraction
+- **Subdomain Enumeration** — subfinder + crt.sh passive recon
+- **Port Scanning** — nmap top 50 ports with service detection
+- **DNS Records** — A, AAAA, MX, NS, TXT, CNAME, SOA
+- **Security Headers** — 9 header checks with A-F grading
+- **SSL/TLS Analysis** — Certificate validation, cipher, SANs, expiry
+- **Technology Detection** — WhatWeb deep fingerprinting with version extraction
 
 ### ⚡ Auto CVE Matching
-- **WhatWeb** detects tech stack with version numbers
-- Each technology is auto-queried against **NVD API**
-- Results cross-referenced with **CISA KEV** for actively exploited CVEs
-- Live dashboard with severity breakdown per technology
-- Clickable CVE cards with CVSS scores and CWE references
+- WhatWeb detects technologies + versions on target domain
+- Each technology is auto-queried against NVD for known vulnerabilities
+- Results cross-referenced with CISA KEV for actively exploited CVEs
+- Live dashboard with severity stats, CVE cards, per-technology breakdown
 
-### 🤖 AI Security Analysis
-- **Ollama GLM 5.1** integration with Server-Sent Events streaming
-- Context-aware analysis of full recon + CVE match results
-- Actionable remediation priorities
-- Real-time markdown rendering with blinking cursor
+### 🤖 AI Security Analysis (GLM 5.1)
+- Powered by Ollama local LLM (GLM 5.1)
+- Server-Sent Events (SSE) streaming for real-time response
+- Context-aware analysis of scan + CVE match results
+- Executive summary, critical findings, remediation priorities
 
 ---
 
-## 🚀 Quick Start
+## 📸 Screenshots
+
+<details>
+<summary>CVE Dashboard</summary>
+
+- 4x animated stat cards
+- Severity donut chart, CVE timeline, vendor bar chart, attack radar
+- Live CVE feed with severity filters
+</details>
+
+<details>
+<summary>Domain Scanner + CVE Matching</summary>
+
+- Domain input with scan progress
+- Recon results: subdomains, ports, DNS, headers, SSL
+- WhatWeb technology detection
+- Matched CVEs dashboard (41 CVEs for hackerone.com)
+- Per-technology CVE groups
+</details>
+
+<details>
+<summary>AI Analysis</summary>
+
+- GLM 5.1 streaming security assessment
+- Remediation priorities
+- Technology risk analysis
+</details>
+
+---
+
+## 🛠️ Tech Stack
+
+| Component | Technology |
+|-----------|-----------|
+| Backend | Python 3.10+, Flask |
+| Frontend | Vanilla JS, Chart.js, CSS (Glassmorphism) |
+| Data | NVD API 2.0, CISA KEV |
+| Scanner | subfinder, nmap, dig, WhatWeb |
+| AI | Ollama (GLM 5.1 via local API) |
+| Caching | In-memory TTL cache (cachetools) |
+
+---
+
+## ⚙️ Installation
 
 ### Prerequisites
-
 ```bash
-# Required tools
-sudo apt install nmap whatweb
+# Install scanning tools
+sudo apt install nmap whatweb dnsutils
 go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
 
-# Ollama (for AI analysis)
-curl -fsSL https://ollama.com/install.sh | sh
+# Install Ollama + GLM 5.1
+curl -fsSL https://ollama.ai/install.sh | sh
 ollama pull glm-5.1:cloud
 ```
 
-### Installation
-
+### Setup
 ```bash
-git clone https://github.com/0xSteph/pentest-ai.git
-cd pentest-ai
-
-# Create virtual environment
+git clone https://github.com/DefroX556/ThreatLens.git
+cd ThreatLens
 python3 -m venv venv
 source venv/bin/activate
-
-# Install dependencies
 pip install -r requirements.txt
-
-# Run
 python app.py
 ```
 
-Open **http://localhost:5000** in your browser.
+Open `http://localhost:5000` in your browser.
 
 ---
 
 ## 📁 Project Structure
 
 ```
-pentest-ai/
-├── app.py                          # Flask app — 14 API routes
-├── config.py                       # Configuration constants
-├── requirements.txt                # Python dependencies
+threatlens/
+├── app.py                        # Flask app — 13 API routes
+├── config.py                     # Configuration
+├── requirements.txt              # Python dependencies
 ├── services/
-│   ├── __init__.py
-│   ├── nvd_service.py              # NVD API 2.0 integration
-│   ├── kev_service.py              # CISA KEV catalog
-│   ├── scanner_service.py          # Domain recon (subfinder/nmap/dig/headers/SSL)
-│   ├── cve_matcher.py              # WhatWeb + NVD CVE matching pipeline
-│   ├── ai_service.py               # Ollama GLM 5.1 streaming
-│   ├── cache_manager.py            # Thread-safe TTL cache
-│   └── data_processor.py           # Chart data aggregation
+│   ├── nvd_service.py            # NVD API 2.0 integration
+│   ├── kev_service.py            # CISA KEV feed
+│   ├── scanner_service.py        # Domain recon engine
+│   ├── cve_matcher.py            # WhatWeb + NVD CVE matching
+│   ├── ai_service.py             # Ollama GLM 5.1 streaming
+│   ├── cache_manager.py          # TTL cache
+│   └── data_processor.py         # Chart data aggregation
 ├── templates/
-│   └── index.html                  # Dashboard + Scanner + AI Panel
+│   └── index.html                # Dashboard + Scanner + AI
 └── static/
-    ├── css/
-    │   ├── variables.css            # Design tokens
-    │   ├── base.css                 # Reset & typography
-    │   ├── layout.css               # Grid layout
-    │   ├── components.css           # Cards, badges, modals
-    │   ├── scanner.css              # Scanner & CVE match styles
-    │   └── animations.css           # Micro-animations
-    └── js/
-        ├── app.js                   # Main bootstrap + tab navigation
-        ├── charts.js                # Chart.js visualizations
-        ├── cveFeed.js               # CVE feed rendering
-        ├── detail.js                # CVE detail modal
-        ├── search.js                # Debounced search
-        ├── scanner.js               # Scanner + CVE match frontend
-        ├── aiPanel.js               # AI streaming panel
-        └── utils.js                 # Shared utilities
+    ├── css/ (6 files)            # Design system
+    └── js/ (8 files)             # App modules
 ```
 
 ---
 
-## 🛠️ API Endpoints
+## 🔌 API Endpoints
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| `GET` | `/api/cves` | Fetch CVEs with keyword/severity filter |
-| `GET` | `/api/cves/<id>` | Get CVE details by ID |
-| `GET` | `/api/stats` | Aggregated statistics for charts |
-| `GET` | `/api/kev` | CISA KEV catalog stats |
-| `POST` | `/api/scan` | Full domain reconnaissance scan |
-| `POST` | `/api/scan/subdomains` | Subdomain enumeration only |
-| `POST` | `/api/scan/ports` | Port scan only |
-| `POST` | `/api/scan/dns` | DNS records lookup |
-| `POST` | `/api/scan/headers` | Security headers check |
-| `POST` | `/api/scan/ssl` | SSL/TLS certificate analysis |
-| `POST` | `/api/scan/match-cves` | WhatWeb + NVD CVE matching |
-| `POST` | `/api/ai/analyze` | AI analysis (SSE stream) |
-| `GET` | `/api/ai/status` | Ollama status check |
-| `GET` | `/api/health` | Health check |
+| GET | `/api/cves` | Fetch CVEs with search/filter |
+| GET | `/api/cves/<id>` | CVE detail |
+| GET | `/api/stats` | Dashboard statistics |
+| GET | `/api/kev` | KEV catalog stats |
+| POST | `/api/scan` | Full domain recon scan |
+| POST | `/api/scan/match-cves` | WhatWeb → NVD CVE matching |
+| POST | `/api/ai/analyze` | AI analysis (SSE stream) |
+| GET | `/api/ai/status` | Ollama status check |
+| GET | `/api/health` | Health check |
 
 ---
 
-## 🔧 Configuration
+## 👨‍💻 Author
 
-Edit `config.py` to customize:
-
-```python
-NVD_BASE_URL = "https://services.nvd.nist.gov/rest/json/cves/2.0"
-NVD_API_KEY = ""              # Optional: NVD API key for higher rate limits
-OLLAMA_MODEL = "glm-5.1:cloud"
-FLASK_HOST = "0.0.0.0"
-FLASK_PORT = 5000
-```
+**Shibam Maity** — Bug Bounty Hunter & Security Researcher
 
 ---
 
-## ⚠️ Disclaimer
+## 📄 License
 
-This tool is designed for **authorized security testing only**. Only scan domains you have explicit permission to test. The developers are not responsible for any misuse of this tool.
-
----
-
-## 📜 License
-
-MIT License — see [LICENSE](LICENSE) for details.
-
----
-
-<div align="center">
-
-**Built with 🔥 by [@0xSteph](https://github.com/0xSteph)**
-
-*For bug bounty hunters, by a bug bounty hunter.*
-
-</div>
+MIT License
